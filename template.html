@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Company search</title>
 <meta name="claude:search" content="A search page over 600 made-up Indian companies. Find one by name, former name or company number, even with typos, and filter by state and status.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#f7f6f9;--card:#fff;--ink:#1c1b29;--mute:#64627a;--line:#e4e1ea;--acc:#6b3192;--hit:#efe2f9;--g:#17693f;--gb:#e3f4ea;--r:#a52a2a;--rb:#fbe8e8;--a:#85560a;--ab:#fbf0d9}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111017;--card:#1a1922;--ink:#eeecf5;--mute:#a29fb8;--line:#2e2c3b;--acc:#c9a0ea;--hit:#45295e;--g:#7ddba6;--gb:#143526;--r:#ffa0a0;--rb:#432023;--a:#f0c470;--ab:#3d2f12}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-main{max-width:780px;margin:auto;padding:44px 18px}h1{font:600 34px/1.2 Georgia,serif;margin:0}.sub{color:var(--mute);margin:6px 0 22px}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#f5f9ff;--card:#fff;--ink:#0f1e3d;--mute:#546585;--line:#d8e3f3;--acc:#1d4ed8;--hit:#dbeafe;--g:#17693f;--gb:#e3f4ea;--r:#a52a2a;--rb:#fbe8e8;--a:#85560a;--ab:#fbf0d9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:44px 18px}h1{font:600 34px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;margin:0}.sub{color:var(--mute);margin:6px 0 22px}
 input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 #q{width:100%;font-size:17px;padding:15px 18px;box-shadow:0 4px 18px #0000000f}:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .f{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px}.f select{flex:1;min-width:140px}button{cursor:pointer}
@@ -16,10 +16,23 @@ p{margin:4px 0}.m{color:var(--mute);font-size:13px}mark{background:var(--hit);co
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}dt{font-size:12px;color:var(--mute)}dd{margin:0;font-weight:500}
 .cin{font-family:ui-monospace,Menlo,monospace;font-size:13px}#more{width:100%;margin-top:4px}[hidden]{display:none}
 .art{display:block;width:100%;max-width:300px;margin-bottom:16px}
-</style></head><body><main><svg class="art" viewBox="0 0 320 90" aria-hidden="true"><g fill="var(--hit)"><path d="M20 90V40h44v50zM72 90V14h52v76zM132 90V52h40v38zM180 90V28h48v62z"/></g><g stroke="var(--acc)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M32 54h20M32 68h20M85 30h26M85 46h26M85 62h26M192 44h24M192 60h24M4 88h312"/><circle cx="260" cy="42" r="24"/><path d="M278 60l20 20"/></g></svg><h1>Company search</h1><p class="sub">Find a company even if you don’t know its exact registered name.</p>
-<input id="q" type="search" maxlength="100" autofocus autocomplete="off" placeholder="Name, old name or number" aria-label="Search companies">
-<div class="f"><select id="st" aria-label="State"><option value="">All states</option></select><select id="su" aria-label="Status"><option value="">All statuses</option></select><button id="clr">Clear all</button></div>
-<p id="n" class="m" aria-live="polite"></p><div id="none"></div><ul id="r"></ul><p><button id="more">Show more</button></p></main>
+body{background:linear-gradient(160deg,#eff6ff,#f8fbff 45%,#e8f6fd) fixed}
+header{display:flex;align-items:center;gap:20px;padding:26px 28px;margin-bottom:18px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#0b2f6b,#1d4ed8 55%,#0ea5e9)}
+header .sub{color:#fff;margin:8px 0 0}header .art{width:230px;flex:none;margin:0;--hit:#ffffff40;--acc:#ffd66b}
+li{border-left:5px solid var(--c);box-shadow:0 4px 16px #0b2f6b12;transition:transform .15s}li:hover{transform:translateY(-2px)}
+h2 .nm{display:flex;gap:12px;align-items:center}.av{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}
+dl div{background:#f0f6ff;border-radius:10px;padding:8px 12px}dl{border:0;padding:0}
+#clr,#more{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+@media(max-width:600px){header .art{display:none}header{padding:22px}main{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){li{transition:none}}
+.cmp{margin-top:8px;font-size:13px;padding:6px 14px}.cmp[aria-pressed=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+#bar{position:sticky;bottom:12px;margin-top:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;background:#0b2f6b;color:#fff;border-radius:14px;box-shadow:0 8px 24px #0b2f6b40}#bar button:disabled{opacity:.5;cursor:default}
+dialog{width:min(720px,94vw);max-height:90vh;border:0;border-radius:18px;padding:20px;color:var(--ink);background:var(--card)}dialog::backdrop{background:#0b1b3a99}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;font-size:14px;overflow-wrap:anywhere}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}th:first-child{width:32%;font-size:13px;color:var(--mute);font-weight:500}tr.d td{background:#fff4cc}
+</style></head><body><main><header><div><h1>Company search</h1><p class="sub">Find a company even if you don’t know its exact registered name.</p>
+</div><svg class="art" viewBox="0 0 320 90" aria-hidden="true"><g fill="var(--hit)"><path d="M20 90V40h44v50zM72 90V14h52v76zM132 90V52h40v38zM180 90V28h48v62z"/></g><g stroke="var(--acc)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M32 54h20M32 68h20M85 30h26M85 46h26M85 62h26M192 44h24M192 60h24M4 88h312"/><circle cx="260" cy="42" r="24"/><path d="M278 60l20 20"/></g></svg></header><input id="q" type="search" maxlength="100" autofocus autocomplete="off" placeholder="Name, old name or number" aria-label="Search companies">
+<div class="f"><select id="st" aria-label="State"><option value="">All states</option></select><select id="su" aria-label="Status"><option value="">All statuses</option></select><select id="so" aria-label="Sort by"><option value="">Sort: best match</option><option value="az">Name A to Z</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="cap">Highest capital</option></select><button id="clr">Clear all</button></div>
+<p id="n" class="m" aria-live="polite"></p><div id="none"></div><ul id="r"></ul><p><button id="more">Show more</button></p><div id="bar" hidden><span id="sel" aria-live="polite"></span><span><button id="go">Compare</button> <button id="drop">Clear selection</button></span></div><dialog id="dlg" aria-label="Compare companies"></dialog></main>
 <script>
 const D=/*DATA*/;
 /*S*/
@@ -51,10 +64,17 @@ if(all.length){h+='<p>'+all.length+' match your search but not your filters.</p>
 else{show=search(t,2).filter(f).slice(0,5);h+='<p>Try one distinctive word from the name, a former name, or the 21-character company number.</p>'+(show.length?'<p class="m">Closest names, which may not be what you meant:</p>':'')}
 none.innerHTML=h;if($('unf'))$('unf').onclick=()=>{$('st').value=$('su').value='';draw()}}
 if(t.trim()&&!q.length)none.innerHTML='<p>Showing all companies. Add a distinctive word from the name, or a company number.</p>';
+const so=$('so').value;if(so)show=[...show].sort((a,b)=>so=='az'?a.r[1].localeCompare(b.r[1]):so=='new'?b.r[4].localeCompare(a.r[4]):so=='old'?a.r[4].localeCompare(b.r[4]):b.r[6]-a.r[6]);
 $('r').innerHTML=show.slice(0,limit).map(({r,old,typo})=>{const k=same[norm(r[1]).join('')];const c=r[5]=='Active'?'g':/strik|struck/i.test(r[5])?'r':'';
-return`<li><h2><div>${mark(r[1],q)}</div><span class="s ${c}">${esc(r[5])}</span></h2>${r[2]?`<p class="m">Formerly ${mark(r[2],q)}${old?' <b>(matched on this name)</b>':''}</p>`:''}<dl><div><dt>State</dt><dd>${esc(r[3])}</dd></div><div><dt>Incorporated</dt><dd>${new Date(r[4]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</dd></div><div><dt>Paid-up capital</dt><dd>${money(+r[6])}</dd></div></dl><p class="m" style="margin-top:12px"><span class="cin">${r[0]}</span>${typo?' (close to the number you typed)':''}</p>${k>1?`<p class="m">${k} companies have a near-identical name. Check the state, date and number.</p>`:''}</li>`}).join('');
+return`<li style="--c:${['#1d4ed8','#0369a1','#4338ca','#0e7490','#1e3a8a'][r[1].charCodeAt(0)%5]}"><h2><div class="nm"><span class="av" aria-hidden="true">${esc(r[1][0])}</span><span>${mark(r[1],q)}</span></div><span class="s ${c}">${esc(r[5])}</span></h2>${r[2]?`<p class="m">Formerly ${mark(r[2],q)}${old?' <b>(matched on this name)</b>':''}</p>`:''}<dl><div><dt>📍 State</dt><dd>${esc(r[3])}</dd></div><div><dt>📅 Incorporated</dt><dd>${new Date(r[4]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</dd></div><div><dt>💰 Paid-up capital</dt><dd>${money(+r[6])}</dd></div></dl><p class="m" style="margin-top:12px"><span class="cin">${r[0]}</span>${typo?' (close to the number you typed)':''}</p>${k>1?`<p class="m">${k} companies have a near-identical name. Check the state, date and number.</p>`:''}<button class="cmp" data-c="${r[0]}" aria-pressed="${picked.has(r[0])}">${picked.has(r[0])?'✓ Selected':'Compare'}</button></li>`}).join('');
 $('more').hidden=show.length<=limit}
-for(const id of['q','st','su'])$(id).oninput=()=>{limit=20;draw()};
-$('more').onclick=()=>{limit+=20;draw()};$('clr').onclick=()=>{$('q').value=$('st').value=$('su').value='';limit=20;draw();$('q').focus()};
+const picked=new Set();
+function bar(){$('bar').hidden=!picked.size;$('go').disabled=picked.size<2;$('sel').textContent=[...picked].map(c=>D.find(r=>r[0]==c)[1]).join(' and ')+(picked.size<2?': choose one more':'')}
+$('r').onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(picked.has(c))picked.delete(c);else{if(picked.size==2)picked.delete(picked.values().next().value);picked.add(c)}draw();bar()};
+$('drop').onclick=()=>{picked.clear();draw();bar()};
+$('go').onclick=()=>{const[a,b]=[...picked].map(c=>D.find(r=>r[0]==c));
+$('dlg').innerHTML='<h2>Compare companies</h2><table>'+[['Name',1],['Old name',2],['Company number',0],['State',3],['Status',5],['Incorporated',4],['Paid-up capital',6]].map(([l,i])=>{const v=r=>i==6?money(+r[i]):i==4?new Date(r[i]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):esc(r[i]||'None');return`<tr class="${a[i]!=b[i]?'d':''}"><th>${l}</th><td>${v(a)}</td><td>${v(b)}</td></tr>`}).join('')+'</table><p class="m">Highlighted rows are different.</p><form method="dialog"><button>Close</button></form>';$('dlg').showModal()};
+for(const id of['q','st','su','so'])$(id).oninput=()=>{limit=20;draw()};
+$('more').onclick=()=>{limit+=20;draw()};$('clr').onclick=()=>{$('q').value=$('st').value=$('su').value=$('so').value='';picked.clear();bar();limit=20;draw();$('q').focus()};
 draw();
 </script></body></html>
