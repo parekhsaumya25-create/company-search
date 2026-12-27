@@ -1,18 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Company search</title>
 <meta name="claude:search" content="A search page over 600 made-up Indian companies. Find one by name, former name or company number, even with typos, and filter by state and status.">
 <style>
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#f3f5f8;--card:#fff;--ink:#14213d;--mute:#56627a;--line:#d3d9e4;--acc:#5b2a86;--hit:#eadcf7}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10151f;--card:#19202d;--ink:#e8ecf4;--mute:#9ca8bd;--line:#30394a;--acc:#c49bea;--hit:#44285e}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#10151f;--card:#19202d;--ink:#e8ecf4;--mute:#9ca8bd;--line:#30394a;--acc:#c49bea;--hit:#44285e}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#f7f6f9;--card:#fff;--ink:#1c1b29;--mute:#64627a;--line:#e4e1ea;--acc:#6b3192;--hit:#efe2f9;--g:#17693f;--gb:#e3f4ea;--r:#a52a2a;--rb:#fbe8e8;--a:#85560a;--ab:#fbf0d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111017;--card:#1a1922;--ink:#eeecf5;--mute:#a29fb8;--line:#2e2c3b;--acc:#c9a0ea;--hit:#45295e;--g:#7ddba6;--gb:#143526;--r:#ffa0a0;--rb:#432023;--a:#f0c470;--ab:#3d2f12}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-main{max-width:760px;margin:auto;padding:28px 16px}h1{margin:0 0 12px;font-size:26px}
-input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
-#q{width:100%;font-size:19px;border:2px solid var(--acc)}.f{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}button{cursor:pointer}
-ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:8px}ul:empty{display:none}
-li{padding:14px 16px;border-top:1px solid var(--line)}li:first-child{border:0}h2{font-size:17px;margin:0;display:flex;justify-content:space-between;gap:12px}
-h2 span{font-size:13px;white-space:nowrap;color:var(--mute)}p{margin:3px 0}.m{color:var(--mute);font-size:14px}mark{background:var(--hit);color:inherit}
-</style></head><body><main><h1>Company search</h1>
-<input id="q" type="search" maxlength="100" autofocus autocomplete="off" placeholder="Name, former name or company number" aria-label="Search companies">
+main{max-width:780px;margin:auto;padding:44px 18px}h1{font:600 34px/1.2 Georgia,serif;margin:0}.sub{color:var(--mute);margin:6px 0 22px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+#q{width:100%;font-size:17px;padding:15px 18px;box-shadow:0 4px 18px #0000000f}:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.f{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px}.f select{flex:1;min-width:140px}button{cursor:pointer}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+h2{font-size:17px;margin:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.s{font-size:12px;font-weight:600;white-space:nowrap;padding:3px 11px;border-radius:99px;color:var(--a);background:var(--ab)}.s.g{color:var(--g);background:var(--gb)}.s.r{color:var(--r);background:var(--rb)}
+p{margin:4px 0}.m{color:var(--mute);font-size:13px}mark{background:var(--hit);color:inherit;border-radius:3px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}dt{font-size:12px;color:var(--mute)}dd{margin:0;font-weight:500}
+.cin{font-family:ui-monospace,Menlo,monospace;font-size:13px}#more{width:100%;margin-top:4px}[hidden]{display:none}
+.art{display:block;width:100%;max-width:300px;margin-bottom:16px}
+</style></head><body><main><svg class="art" viewBox="0 0 320 90" aria-hidden="true"><g fill="var(--hit)"><path d="M20 90V40h44v50zM72 90V14h52v76zM132 90V52h40v38zM180 90V28h48v62z"/></g><g stroke="var(--acc)" stroke-width="5" stroke-linecap="round" fill="none"><path d="M32 54h20M32 68h20M85 30h26M85 46h26M85 62h26M192 44h24M192 60h24M4 88h312"/><circle cx="260" cy="42" r="24"/><path d="M278 60l20 20"/></g></svg><h1>Company search</h1><p class="sub">Find a company even if you don’t know its exact registered name.</p>
+<input id="q" type="search" maxlength="100" autofocus autocomplete="off" placeholder="Name, old name or number" aria-label="Search companies">
 <div class="f"><select id="st" aria-label="State"><option value="">All states</option></select><select id="su" aria-label="Status"><option value="">All statuses</option></select><button id="clr">Clear all</button></div>
 <p id="n" class="m" aria-live="polite"></p><div id="none"></div><ul id="r"></ul><p><button id="more">Show more</button></p></main>
 <script>
@@ -41,12 +46,13 @@ let limit=20;
 function draw(){const t=$('q').value,q=norm(t),st=$('st').value,su=$('su').value,f=h=>(!st||h.r[3]==st)&&(!su||h.r[5]==su);
 const all=search(t),hit=all.filter(f);let show=hit;const none=$('none');none.innerHTML='';
 $('n').textContent=hit.length?hit.length+(hit.length==1?' company':' companies'):'';
-if(!hit.length){let h='<h2>No companies match</h2>';
+if(!hit.length){let h='<svg class="art" viewBox="0 0 100 80" style="width:90px" aria-hidden="true"><g stroke="var(--acc)" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="44" cy="34" r="28"/><path d="M65 55l20 20M35 26l18 16M53 26L35 42"/></g></svg><h2>No companies match</h2>';
 if(all.length){h+='<p>'+all.length+' match your search but not your filters.</p><p><button id="unf">Remove filters</button></p>';show=[]}
 else{show=search(t,2).filter(f).slice(0,5);h+='<p>Try one distinctive word from the name, a former name, or the 21-character company number.</p>'+(show.length?'<p class="m">Closest names, which may not be what you meant:</p>':'')}
 none.innerHTML=h;if($('unf'))$('unf').onclick=()=>{$('st').value=$('su').value='';draw()}}
 if(t.trim()&&!q.length)none.innerHTML='<p>Showing all companies. Add a distinctive word from the name, or a company number.</p>';
-$('r').innerHTML=show.slice(0,limit).map(({r,old,typo})=>{const k=same[norm(r[1]).join('')];return`<li><h2><div>${mark(r[1],q)}</div><span>${esc(r[5])}</span></h2>${r[2]?`<p>Formerly ${mark(r[2],q)}${old?' <b>(matched on this name)</b>':''}</p>`:''}<p>${esc(r[3])}, incorporated ${new Date(r[4]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}. Paid-up capital ${money(+r[6])}</p><p class="m">${r[0]}${typo?' (close to the number you typed)':''}${k>1?`. ${k} companies have a near-identical name, so check the state, date and number.`:''}</p></li>`}).join('');
+$('r').innerHTML=show.slice(0,limit).map(({r,old,typo})=>{const k=same[norm(r[1]).join('')];const c=r[5]=='Active'?'g':/strik|struck/i.test(r[5])?'r':'';
+return`<li><h2><div>${mark(r[1],q)}</div><span class="s ${c}">${esc(r[5])}</span></h2>${r[2]?`<p class="m">Formerly ${mark(r[2],q)}${old?' <b>(matched on this name)</b>':''}</p>`:''}<dl><div><dt>State</dt><dd>${esc(r[3])}</dd></div><div><dt>Incorporated</dt><dd>${new Date(r[4]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</dd></div><div><dt>Paid-up capital</dt><dd>${money(+r[6])}</dd></div></dl><p class="m" style="margin-top:12px"><span class="cin">${r[0]}</span>${typo?' (close to the number you typed)':''}</p>${k>1?`<p class="m">${k} companies have a near-identical name. Check the state, date and number.</p>`:''}</li>`}).join('');
 $('more').hidden=show.length<=limit}
 for(const id of['q','st','su'])$(id).oninput=()=>{limit=20;draw()};
 $('more').onclick=()=>{limit+=20;draw()};$('clr').onclick=()=>{$('q').value=$('st').value=$('su').value='';limit=20;draw();$('q').focus()};
