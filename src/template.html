@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Company search</title>
+<meta name="claude:search" content="A search page over 600 made-up Indian companies. Find one by name, former name or company number, even with typos, and filter by state and status.">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light;--bg:#f3f5f8;--card:#fff;--ink:#14213d;--mute:#56627a;--line:#d3d9e4;--acc:#5b2a86;--hit:#eadcf7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10151f;--card:#19202d;--ink:#e8ecf4;--mute:#9ca8bd;--line:#30394a;--acc:#c49bea;--hit:#44285e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10151f;--card:#19202d;--ink:#e8ecf4;--mute:#9ca8bd;--line:#30394a;--acc:#c49bea;--hit:#44285e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:28px 16px}h1{margin:0 0 12px;font-size:26px}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 12px}
+#q{width:100%;font-size:19px;border:2px solid var(--acc)}.f{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}button{cursor:pointer}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:8px}ul:empty{display:none}
+li{padding:14px 16px;border-top:1px solid var(--line)}li:first-child{border:0}h2{font-size:17px;margin:0;display:flex;justify-content:space-between;gap:12px}
+h2 span{font-size:13px;white-space:nowrap;color:var(--mute)}p{margin:3px 0}.m{color:var(--mute);font-size:14px}mark{background:var(--hit);color:inherit}
+</style></head><body><main><h1>Company search</h1>
+<input id="q" type="search" maxlength="100" autofocus autocomplete="off" placeholder="Name, former name or company number" aria-label="Search companies">
+<div class="f"><select id="st" aria-label="State"><option value="">All states</option></select><select id="su" aria-label="Status"><option value="">All statuses</option></select><button id="clr">Clear all</button></div>
+<p id="n" class="m" aria-live="polite"></p><div id="none"></div><ul id="r"></ul><p><button id="more">Show more</button></p></main>
+<script>
+const D=/*DATA*/;
+/*S*/
+const norm=s=>s.toLowerCase().replace(/&/g,' and ').replace(/\(p\)/g,' ').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w&&!/^(private|pvt|limited|ltd|llp)$/.test(w));
+function dist(a,b){const d=[...Array(a.length+1)].map((_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;
+for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!=b[j-1]));
+if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+const allow=w=>w.length<3?0:w.length<5?1:w.length<9?2:3;
+function word(q,w,max){if(q==w)return 1;if(w.startsWith(q))return .9;let e=dist(q,w);if(q.length>3&&w.length>q.length)e=Math.min(e,dist(q,w.slice(0,q.length))+.5);return e<=max?.85-e*.15:0}
+function nameScore(q,w,x){if(!w.length)return 0;const a=q.join(''),b=w.join('');if(a==b)return 1.1;
+let s=q.reduce((t,k)=>{const m=Math.max(0,...w.map(v=>word(k,v,allow(k)+x)));return t<0||!m?-1:t+m},0)/q.length;
+return Math.max(s-(w.length>q.length?.02:0),word(a,b,allow(a)+x))}
+function search(text,x=0){text=text.slice(0,100);const q=norm(text),c=text.toUpperCase().replace(/[^A-Z0-9]/g,'');if(!q.length)return D.map(r=>({r,s:0}));
+const num=/^[UL]\d{2}|^\d{4,}$/.test(c);
+return D.map(r=>{if(num){let s=r[0]==c?2:r[0].includes(c)?1.5:c.length==21&&dist(c,r[0])<=2?1:0;return{r,s,typo:s==1}}
+const s=nameScore(q,norm(r[1]),x),o=nameScore(q,norm(r[2]),x)-.03;return{r,s:Math.max(s,o),old:o>s}}).filter(h=>h.s>0).sort((a,b)=>b.s-a.s||(b.r[5]=='Active')-(a.r[5]=='Active')||a.r[1].localeCompare(b.r[1]))}
+/*E*/
+const $=id=>document.getElementById(id),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const same={};D.forEach(r=>{const k=norm(r[1]).join('');same[k]=(same[k]||0)+1});
+for(const[id,i]of[['st',3],['su',5]])[...new Set(D.map(r=>r[i]))].sort().forEach(v=>$(id).add(new Option(v,v)));
+function mark(s,q){return s.split(' ').map(w=>{const n=norm(w)[0];return n&&q.some(k=>word(k,n,allow(k)))?'<mark>'+esc(w)+'</mark>':esc(w)}).join(' ')}
+const money=v=>'₹'+(v>=1e7?+(v/1e7).toFixed(2)+' crore':+(v/1e5).toFixed(2)+' lakh');
+let limit=20;
+function draw(){const t=$('q').value,q=norm(t),st=$('st').value,su=$('su').value,f=h=>(!st||h.r[3]==st)&&(!su||h.r[5]==su);
+const all=search(t),hit=all.filter(f);let show=hit;const none=$('none');none.innerHTML='';
+$('n').textContent=hit.length?hit.length+(hit.length==1?' company':' companies'):'';
+if(!hit.length){let h='<h2>No companies match</h2>';
+if(all.length){h+='<p>'+all.length+' match your search but not your filters.</p><p><button id="unf">Remove filters</button></p>';show=[]}
+else{show=search(t,2).filter(f).slice(0,5);h+='<p>Try one distinctive word from the name, a former name, or the 21-character company number.</p>'+(show.length?'<p class="m">Closest names, which may not be what you meant:</p>':'')}
+none.innerHTML=h;if($('unf'))$('unf').onclick=()=>{$('st').value=$('su').value='';draw()}}
+if(t.trim()&&!q.length)none.innerHTML='<p>Showing all companies. Add a distinctive word from the name, or a company number.</p>';
+$('r').innerHTML=show.slice(0,limit).map(({r,old,typo})=>{const k=same[norm(r[1]).join('')];return`<li><h2><div>${mark(r[1],q)}</div><span>${esc(r[5])}</span></h2>${r[2]?`<p>Formerly ${mark(r[2],q)}${old?' <b>(matched on this name)</b>':''}</p>`:''}<p>${esc(r[3])}, incorporated ${new Date(r[4]).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}. Paid-up capital ${money(+r[6])}</p><p class="m">${r[0]}${typo?' (close to the number you typed)':''}${k>1?`. ${k} companies have a near-identical name, so check the state, date and number.`:''}</p></li>`}).join('');
+$('more').hidden=show.length<=limit}
+for(const id of['q','st','su'])$(id).oninput=()=>{limit=20;draw()};
+$('more').onclick=()=>{limit+=20;draw()};$('clr').onclick=()=>{$('q').value=$('st').value=$('su').value='';limit=20;draw();$('q').focus()};
+draw();
+</script></body></html>
